@@ -3,7 +3,7 @@
 20 параметров боя, арсенала и кампании в живом окне поверх игры (`v2.0`, патч `0.45.1`, сборка Steam `26920962`, Windows и Steam Deck) + таблица Cheat Engine (`.CT`). Движок игры подхватывает изменения `balance.ini` прямо на лету за `0.5` сек.
 
 ## Скачать
-**[Скачать мод-меню v2.0 (ZIP)](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/download/v2.0.0/ZombiesArentReal-CheatMod-RU-v2.0.zip)** · **[Таблица Cheat Engine v2.0 (.CT)](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/download/v2.0.0/ZombiesArentReal_RU_v2.0.CT)** · **[Полная сборка 2-в-1 на Boosty](https://boosty.to/cd_tixo/posts/0ec0506b-063f-4be2-a788-40ebe320add7)** · [Страница игры и видео-демо](https://neoru-droid.github.io/games/zombies-arent-real/)
+**[Скачать мод-меню v2.0 (ZIP)](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/download/v2.0.0/ZombiesArentReal-CheatMod-RU-v2.0.zip)** · **[Таблица Cheat Engine v2.0 (.CT)](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/download/v2.0.0/ZombiesArentReal_RU_v2.0.CT)** · **[Полная сборка на Boosty](https://boosty.to/cd_tixo/posts/0ec0506b-063f-4be2-a788-40ebe320add7)** · [Страница игры и видео-демо](https://neoru-droid.github.io/games/zombies-arent-real/)
 
 ![Штабной терминал Обороны v2.0 в игре](docs/screenshots/01_mod_battle.png)
 
