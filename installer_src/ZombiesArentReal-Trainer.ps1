@@ -1,11 +1,11 @@
-﻿# Zombies Aren't Real - Tactical Defense Terminal Mod-Menu v2.0 (neoru-droid)
+﻿# Zombies Aren't Real - Tactical Defense Terminal Mod-Menu v2.2 (neoru-droid)
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$CliArgs)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-$ModVersion = '2.0'
-$GameVersion = '0.45.1 (Build 26920962)'
-$TierMode = 'free_full'
+$ModVersion = '2.2'
+$GameVersion = '0.46.6 (Build 27320262)'
+$TierMode = 'open'
 $TargetAppId = 5185890
 $GameTitle = "Zombies Aren't Real"
 $DefaultGameFolderName = 'Zombies-Arent-Real'
@@ -15,7 +15,7 @@ $GameProcessName = 'zombies-arent-real'
 
 $SiteUrl = 'https://neoru-droid.github.io/games/zombies-arent-real/'
 $SiteOverlayUrl = 'https://neoru-droid.github.io/games/zombies-arent-real/?utm_source=overlay&utm_campaign=zombies-arent-real'
-$BoostyUrl = 'https://boosty.to/cd_tixo/posts/0ec0506b-063f-4be2-a788-40ebe320add7'
+$BoostyUrl = 'https://boosty.to/cd_tixo?utm_source=overlay&utm_campaign=zombies-arent-real'
 $GithubUrl = 'https://github.com/neoru-droid/zombies-arent-real-trainer-ru'
 $TelegramUrl = 'https://t.me/neoru_droid'
 
@@ -29,7 +29,7 @@ $CloudUnlocksRel = 'steam_cloud/unlocks.ini'
 $CloudUnlocksBakFile = 'steam_cloud_unlocks.ini'
 $QaCmdFileName = 'neoru_qa_cmd.txt'
 $ModdedHeaderPrefix = '# [NEOTRAINER_MODDED_FILE '
-$ModdedHeader = '# [NEOTRAINER_MODDED_FILE v2.0]'
+$ModdedHeader = '# [NEOTRAINER_MODDED_FILE v2.2]'
 
 $ArsenalPowerModes = @('x1', 'x2', 'x5', 'x10')
 $ArsenalRangeModes = @('x1', 'x1.5', 'x2', 'max')
@@ -1193,7 +1193,7 @@ if ($mode -and $mode -ne 'render-preview') {
             Write-Host "Мод-меню v$ModVersion установлено и применено в: $gd"
             Write-Host "Страница игры: $SiteUrl"
             Write-Host "Telegram: $TelegramUrl"
-            Write-Host "Boosty: $BoostyUrl"
+            Write-Host "GitHub: $GithubUrl"
             exit 0
         }
     } catch {
@@ -1717,7 +1717,7 @@ function Render-TerminalCanvas([System.Drawing.Graphics]$G, [int]$PixelW, [int]$
     Fill-Rect $G $C_Green (S 16) (S 18) (S 8) (S 8)
     Draw-Text $G 'ШТАБНОЙ ТЕРМИНАЛ ОБОРОНЫ' (Get-UiFont 'hud' 16 ([System.Drawing.FontStyle]::Bold)) $C_FgMain (S 32) (S 10) (S 420) (S 24) ([System.Drawing.StringAlignment]::Near) ([System.Drawing.StringAlignment]::Center)
     $actCount = Get-ActiveFeatureCount $script:state
-    $subHeader = "Zombies Aren't Real v0.45.1  |  АКТИВНО: $actCount  |  ПОДГРУЗКА 0.5с  |  v$ModVersion"
+    $subHeader = "Zombies Aren't Real v0.46.6  |  АКТИВНО: $actCount  |  ПОДГРУЗКА 0.5с  |  v$ModVersion"
     Draw-Text $G $subHeader (Get-UiFont 'body' 11.5 ([System.Drawing.FontStyle]::Regular)) $C_FgSub (S 32) (S 36) (S 430) (S 20) ([System.Drawing.StringAlignment]::Near) ([System.Drawing.StringAlignment]::Center)
 
     # Header status & controls
@@ -1907,11 +1907,11 @@ function Render-TerminalCanvas([System.Drawing.Graphics]$G, [int]$PixelW, [int]$
 
         # Panel 4: Links (ONLY on Tab 3!)
         Draw-RowFrame $G 16 418 728 58 $false
-        Draw-Text $G 'neoru-droid · Ссылки и обновления:' (Get-UiFont 'body' 11.5 ([System.Drawing.FontStyle]::Regular)) $C_FgSub (S 30) (S 432) (S 232) (S 30) ([System.Drawing.StringAlignment]::Near) ([System.Drawing.StringAlignment]::Center)
-        Draw-PillButton $G 'lnk_site' 'Страница игры' 268 432 114 30 $C_BgChrome $C_BrdBase $C_GoldHi 10.5 'open_url' $SiteOverlayUrl '' 'body'
-        Draw-PillButton $G 'lnk_boosty' 'Boosty' 390 432 76 30 $C_BgChrome $C_BrdBase $C_FgBlue 10.5 'open_url' $BoostyUrl '' 'body'
-        Draw-PillButton $G 'lnk_tg' 'Telegram @neoru_droid' 474 432 168 30 $C_BgChrome $C_BrdBase $C_FgBlue 10.5 'open_url' $TelegramUrl '' 'body'
-        Draw-PillButton $G 'lnk_gh' 'GitHub' 650 432 80 30 $C_BgChrome $C_BrdBase $C_FgBlue 10.5 'open_url' $GithubUrl '' 'body'
+        Draw-Text $G 'neoru-droid · Ссылки:' (Get-UiFont 'body' 11.5 ([System.Drawing.FontStyle]::Regular)) $C_FgSub (S 28) (S 432) (S 180) (S 30) ([System.Drawing.StringAlignment]::Near) ([System.Drawing.StringAlignment]::Center)
+        Draw-PillButton $G 'lnk_site' 'Страница игры' 214 432 134 30 $C_BgChrome $C_BrdBase $C_GoldHi 10.5 'open_url' $SiteOverlayUrl '' 'body'
+        Draw-PillButton $G 'lnk_boosty' 'Boosty' 356 432 92 30 $C_BgChrome $C_BrdBase $C_GoldHi 10.5 'open_url' $BoostyUrl '' 'body'
+        Draw-PillButton $G 'lnk_tg' 'Telegram @neoru_droid' 456 432 174 30 $C_BgChrome $C_BrdBase $C_FgBlue 10.5 'open_url' $TelegramUrl '' 'body'
+        Draw-PillButton $G 'lnk_gh' 'GitHub' 638 432 92 30 $C_BgChrome $C_BrdBase $C_FgBlue 10.5 'open_url' $GithubUrl '' 'body'
     }
 
     # Footer

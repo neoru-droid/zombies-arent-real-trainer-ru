@@ -27,15 +27,14 @@ import sys
 from typing import Any
 
 TARGET_APP_ID = 5185890
-MOD_VERSION = "2.0"
-GAME_VERSION = "0.45.1 (Build 26920962)"
-TIER_MODE = "free_full"
+MOD_VERSION = "2.2"
+GAME_VERSION = "0.46.6 (Build 27320262)"
+TIER_MODE = "open"
 GAME_TITLE = "Zombies Aren't Real"
 GAME_FOLDER_NAME = "Zombies-Arent-Real"
 ALT_GAME_FOLDER_NAME = "Zombies Aren't Real"
 GAME_EXE_NAME = "zombies-arent-real.exe"
 SITE_URL = "https://neoru-droid.github.io/games/zombies-arent-real/"
-BOOSTY_URL = "https://boosty.to/cd_tixo/posts/0ec0506b-063f-4be2-a788-40ebe320add7"
 GITHUB_URL = "https://github.com/neoru-droid/zombies-arent-real-trainer-ru"
 TELEGRAM_URL = "https://t.me/neoru_droid"
 
@@ -49,7 +48,7 @@ CLOUD_UNLOCKS_REL = "steam_cloud/unlocks.ini"
 CLOUD_UNLOCKS_BAK_FILE = "steam_cloud_unlocks.ini"
 TRACKED_FILES = ("balance.ini", "unlocks.ini")
 MODDED_HEADER_PREFIX = "# [NEOTRAINER_MODDED_FILE "
-MODDED_HEADER = "# [NEOTRAINER_MODDED_FILE v2.0]"
+MODDED_HEADER = "# [NEOTRAINER_MODDED_FILE v2.2]"
 
 ARSENAL_POWER_MODES = ("x1", "x2", "x5", "x10")
 ARSENAL_RANGE_MODES = ("x1", "x1.5", "x2", "max")
@@ -905,7 +904,6 @@ def _format_links_footer() -> str:
     return "\n".join(
         [
             f"Страница игры: {SITE_URL}",
-            f"Boosty: {BOOSTY_URL}",
             f"Telegram: {TELEGRAM_URL}",
             f"GitHub: {GITHUB_URL}",
         ]
@@ -1061,7 +1059,7 @@ def run_zenity_gui(script_dir: Path) -> int:
                 "zenity",
                 "--info",
                 f"--title={GAME_TITLE}",
-                "--text=Настройки мод-меню v2.0 применены!\nИзменения подхватываются игрой автоматически за 0.5 сек.\n\n"
+                "--text=Настройки мод-меню v2.2 применены!\nИзменения подхватываются игрой автоматически за 0.5 сек.\n\n"
                 + _format_links_footer(),
             ],
             check=False,

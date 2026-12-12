@@ -14,9 +14,9 @@ import sys
 from typing import Any
 
 TARGET_APP_ID = 5185890
-MOD_VERSION = "2.0"
-GAME_VERSION = "0.45.1 (Build 26920962)"
-TIER_MODE = "free_full"
+MOD_VERSION = "2.2"
+GAME_VERSION = "0.46.6 (Build 27320262)"
+TIER_MODE = "open"
 BACKUP_DIR_NAME = "trainer_backup_orig"
 MANIFEST_NAME = "backup_manifest.json"
 SETTINGS_FILE_NAME = "neotrainer_settings.json"

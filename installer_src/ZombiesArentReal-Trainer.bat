@@ -8,9 +8,12 @@ if not exist "%PS_SCRIPT%" (
   pause
   exit /b 1
 )
+set "PS_EXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS_EXE=%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 if "%~1"=="" (
-  start "" /b powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%PS_SCRIPT%"
+  start "" /b "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%PS_SCRIPT%"
   exit /b 0
 )
-powershell -NoProfile -ExecutionPolicy Bypass -File "%PS_SCRIPT%" %*
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%PS_SCRIPT%" %*
 exit /b %ERRORLEVEL%

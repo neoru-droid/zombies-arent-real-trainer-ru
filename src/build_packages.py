@@ -15,13 +15,17 @@ except ImportError:  # pragma: no cover
     from zar_trainer_core import GAME_VERSION, MOD_VERSION
 
 PACKAGE_NAMES = (
-    f"ZombiesArentReal-CheatMod-RU-v{MOD_VERSION}.zip",
-    f"ZombiesArentReal-Trainer-RU-v{MOD_VERSION}.zip",
+    f"ZombiesArentReal-ModMenu-RU-v{MOD_VERSION}.zip",
 )
 
 LEGACY_V1_ZIPS = (
     "ZombiesArentReal-Trainer-RU-v1.0.zip",
     "ZombiesArentReal-CheatMod-v1.0.zip",
+    "ZombiesArentReal-Trainer-RU-v2.0.zip",
+    "ZombiesArentReal-CheatMod-RU-v2.0.zip",
+    "ZombiesArentReal-ModMenu-RU-v2.1.zip",
+    "ZombiesArentReal-CheatTable-RU-v2.0.zip",
+    "ZombiesArentReal_RU_v2.0.CT",
 )
 
 EXPECTED_MEMBERS = (
@@ -36,14 +40,14 @@ EXPECTED_MEMBERS = (
 FORBIDDEN_EXTENSIONS = (".exe", ".dll", ".url", ".html", ".htm")
 
 FORBIDDEN_README_RE = re.compile(
-    r"[\u2014\u2013]|чит-мод|телеметри|без\s+\.exe|бесплатно[\s,/]+без\s+регистрац|бесплатно[\s,/]+без\s+подписк|"
+    r"[\u2014\u2013]|cloudtips|NEO1\.|чит-мод|телеметри|без\s+\.exe|бесплатно[\s,/]+без\s+регистрац|бесплатно[\s,/]+без\s+подписк|"
     r"достижени[яй]\s+в\s+steam|безопасность\s+и\s+честность|прозрачные\s+пакеты|"
     r"побайтно\s+восстанавлива|в\s+штатном\s+режиме|чистый\s+интерфейс|простое\s+удаление|"
-    r"вычит|добровольц|utm_",
+    r"вычит|добровольц",
     flags=re.IGNORECASE,
 )
 
-FIXED_ZIP_TIME = (2026, 11, 30, 12, 0, 0)
+FIXED_ZIP_TIME = (2026, 12, 12, 12, 0, 0)
 
 
 @dataclass(frozen=True)
@@ -56,10 +60,10 @@ class PackageEntry:
 def render_readme_ru() -> str:
     return (
         f"Zombies Aren't Real - Мод-меню v{MOD_VERSION} «Штабной терминал Обороны»\n"
-        f"Под обновление Update #3 ({GAME_VERSION})\n"
+        f"Под патч {GAME_VERSION}\n"
         "\n"
         "Живой игровой оверлей поверх Zombies Aren't Real на русском языке без сторонних программ и без Cheat Engine.\n"
-        "Сделал его под свежий патч v0.45.1: 20 переключателей баланса, 4 пресета, 8 перков в профиль и снимки сейвов.\n"
+        "Сделал его под патч 0.46.6: 20 переключателей баланса, 4 пресета, 8 перков в профиль и снимки сейвов.\n"
         "Все правки balance.ini игра подхватывает на лету за 0.5 секунды прямо во время планирования или после нажатия «Заново».\n"
         "\n"
         "Установка и запуск (Windows 10 / 11):\n"
@@ -113,14 +117,15 @@ def render_readme_ru() -> str:
         "   - Выбор клавиши меню, масштаб 85% / 100% / 120% и компактный Мини-HUD\n"
         "   - Снимки сохранений steam_cloud (создать и откатить в один клик) и полный возврат оригиналов\n"
         "\n"
-        "Чем Мод-меню v2.0 отличается от таблицы Cheat Engine (.CT):\n"
+        f"Чем Мод-меню v{MOD_VERSION} отличается от таблицы Cheat Engine (.CT):\n"
         "- Таблица .CT даёт 5 базовых функций и требует установленного Cheat Engine.\n"
-        "- Мод-меню v2.0 даёт все 20 функций, 4 пресета, 8 перков профиля, снимки сейвов, наглядный оверлей\n"
+        f"- Мод-меню v{MOD_VERSION} даёт все 20 функций, 4 пресета, 8 перков профиля, снимки сейвов, наглядный оверлей\n"
         "  с масштабированием и поддержкой геймпада, работает без Cheat Engine и обновляется за 0.5 секунды.\n"
         "\n"
         "Ссылки и обновления под патчи:\n"
         "- Страница игры (скриншоты и свежие версии): https://neoru-droid.github.io/games/zombies-arent-real/\n"
-        "- Boosty автора: https://boosty.to/cd_tixo\n"
+        "- Boosty (релизы и поддержка): https://boosty.to/cd_tixo\n"
+        "- Все переводы и моды: https://neoru-droid.github.io/\n"
         "- Telegram (анонсы и фиксы под патчи): https://t.me/neoru_droid\n"
         "- Исходный код на GitHub: https://github.com/neoru-droid/zombies-arent-real-trainer-ru\n"
     )

@@ -1,4 +1,4 @@
-"""Standalone Russian Cheat Engine 7.x table builder for Zombies Aren't Real v2.0."""
+"""Standalone Russian Cheat Engine 7.x table builder for Zombies Aren't Real v2.2."""
 
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ from trainer_kit.ct_builder import (
 
 ZAR_GAME_TITLE = "Zombies Aren't Real"
 ZAR_EXE_NAME = "zombies-arent-real.exe"
-ZAR_GAME_VERSION = "0.45.1 (Build 26920962)"
-ZAR_TABLE_VERSION = "2.0"
-ZAR_CT_FILENAME = "ZombiesArentReal_RU_v2.0.CT"
-ZAR_CT_ZIP_FILENAME = "ZombiesArentReal-CheatTable-RU-v2.0.zip"
+ZAR_GAME_VERSION = "0.46.6 (Build 27320262)"
+ZAR_TABLE_VERSION = "2.2"
+ZAR_CT_FILENAME = "ZombiesArentReal_RU_v2.2.CT"
+ZAR_CT_ZIP_FILENAME = "ZombiesArentReal-CheatTable-RU-v2.2.zip"
 ZAR_BOOSTY_POST_URL = "https://boosty.to/cd_tixo/posts/0ec0506b-063f-4be2-a788-40ebe320add7"
 ZAR_SITE_PAGE_URL = "https://neoru-droid.github.io/games/zombies-arent-real/"
 ZAR_BRIDGE_HIGHLIGHTS: tuple[str, ...] = (
@@ -31,9 +31,11 @@ ZAR_BRIDGE_HIGHLIGHTS: tuple[str, ...] = (
 )
 ZAR_BRIDGE_TITLE = f"{BRIDGE_ROW_RU_LOC_PREFIX}{', '.join(ZAR_BRIDGE_HIGHLIGHTS)})"
 
-# Anchor inside zombies-arent-real.exe static Config struct (v0.45.1, Build 26920962):
-# economy.money_base at RVA +0x64FD38.
-_ANCHOR_RVA = 0x64FD38
+# Compiler RTTI (.odinti) reference RVA inside zombies-arent-real.exe v0.46.6 (Build 27320262):
+# economy.money_base at .rdata RVA 0x6C82B8 (struct offset 0x1068).
+# Used ONLY at build time to compute relative deltas; runtime Lua scans writable memory via AOB
+# and validates invariant neighbor fields (no hardcoded exe_base+RVA writes).
+_ANCHOR_RVA = 0x6C82B8
 
 
 @dataclass(frozen=True)
@@ -41,7 +43,7 @@ class ZarFieldPatch:
     """Single field mutation inside the Zombies Aren't Real Config struct."""
 
     rva: int
-    kind: str  # "f32" or "i32"
+    kind: str  # "f32" or "i64"
     target: float | int
 
 
@@ -50,83 +52,86 @@ def _p(rva: int, kind: str, target: float | int) -> ZarFieldPatch:
 
 
 _MONEY_PATCHES: tuple[ZarFieldPatch, ...] = (
-    _p(0x64FD38, "f32", 50000.0),  # economy.money_base
-    _p(0x64FD3C, "f32", 50000.0),  # economy.money_grant_max
+    _p(0x6C82B8, "f32", 50000.0),  # money_base (+0x0)
+    _p(0x6C82BC, "f32", 50000.0),  # money_grant_max (+0x4)
 )
 
 _SP_PATCHES: tuple[ZarFieldPatch, ...] = (
-    _p(0x64FD58, "f32", 50.0),   # skill_points.base
-    _p(0x64FD5C, "f32", 10.0),   # skill_points.per_root_10k
-    _p(0x64FD60, "f32", 20.0),   # skill_points.per_root_10k_commander
-    _p(0x64FD64, "f32", 400.0),  # skill_points.bonus_percent
+    _p(0x6C82D8, "f32", 50.0),   # sp_base (+0x20)
+    _p(0x6C82DC, "f32", 10.0),   # sp_per_root_10k (+0x24)
+    _p(0x6C82E0, "f32", 20.0),   # sp_per_root_10k_commander (+0x28)
+    _p(0x6C82F0, "f32", 400.0),  # sp_bonus_percent (+0x38)
 )
 
 _WALLS_PATCHES: tuple[ZarFieldPatch, ...] = (
-    _p(0x64F640, "f32", 999999.0),  # walls.hp
-    _p(0x64F6E8, "f32", 0.0),       # walls.decay_per_zombie_second
-    _p(0x64F6EC, "f32", 0.0),       # walls.pressure_per_zombie_second
-    _p(0x64F6F8, "f32", 0.0),       # walls.passive_decay
-    _p(0x64F6FC, "f32", 0.0),       # walls.build_seconds
-    _p(0x64F0DC, "f32", 0.0),       # explosive_zombie.wall_damage_percent
+    _p(0x6C7A60, "f32", 999999.0),  # barricade_hp (-0x858)
+    _p(0x6C7B08, "f32", 0.0),       # barricade_decay_per_zombie_second (-0x7B0)
+    _p(0x6C7B0C, "f32", 0.0),       # barricade_pressure_per_zombie_second (-0x7AC)
+    _p(0x6C7B18, "f32", 0.0),       # barricade_passive_decay (-0x7A0)
+    _p(0x6C7B28, "f32", 0.0),       # barricade_build_seconds (-0x790)
+    _p(0x6C74E0, "f32", 0.0),       # explosive_wall_percent (-0xDD8)
 )
 
 _AMMO_PATCHES: tuple[ZarFieldPatch, ...] = (
-    _p(0x64F1F0, "i32", -1),    # sniper.max_reloads
-    _p(0x64F1F8, "f32", 0.05),  # sniper.reload_seconds
-    _p(0x64F238, "f32", 0.05),  # mortar.reload_seconds
-    _p(0x64F240, "i32", -1),    # mortar.max_reloads
-    _p(0x64F288, "i32", 999),   # battleship.magazine
-    _p(0x64F290, "f32", 0.05),  # battleship.reload_seconds
-    _p(0x64F5F8, "i32", 9999),  # turret.magazine
-    _p(0x64F600, "i32", -1),    # turret.max_reloads
-    _p(0x64F608, "f32", 0.05),  # turret.reload_seconds
-    _p(0x64FAE8, "i32", -1),    # helicopter.max_reloads
-    _p(0x64FAF8, "i32", 9999),  # helicopter.magazine
-    _p(0x64FB00, "f32", 0.05),  # helicopter.reload_seconds
-    _p(0x64FC58, "i32", 999),   # tank.magazine
-    _p(0x64FC60, "f32", 0.05),  # tank.reload_seconds
+    _p(0x6C75F8, "i64", -1),    # sniper_max_reloads (-0xCC0)
+    _p(0x6C7600, "f32", 0.05),  # sniper_reload_seconds (-0xCB8)
+    _p(0x6C7640, "f32", 0.05),  # mortar_reload_seconds (-0xC78)
+    _p(0x6C7648, "i64", -1),    # mortar_max_reloads (-0xC70)
+    _p(0x6C7690, "i64", 999),   # battleship_magazine (-0xC28)
+    _p(0x6C7698, "f32", 0.05),  # battleship_reload_seconds (-0xC20)
+    _p(0x6C7A18, "i64", 9999),  # nest_magazine / turret (-0x8A0)
+    _p(0x6C7A20, "i64", -1),    # nest_max_reloads / turret (-0x898)
+    _p(0x6C7A28, "f32", 0.05),  # nest_reload_seconds / turret (-0x890)
+    _p(0x6C7F18, "i64", -1),    # heli_max_reloads (-0x3A0)
+    _p(0x6C7F28, "i64", 9999),  # heli_magazine (-0x390)
+    _p(0x6C7F30, "f32", 0.05),  # heli_reload_seconds (-0x388)
+    _p(0x6C81D8, "i64", 999),   # tank_magazine (-0xE0)
+    _p(0x6C81E0, "f32", 0.05),  # tank_reload_seconds (-0xD8)
 )
 
 _ABILITY_PATCHES: tuple[ZarFieldPatch, ...] = (
-    _p(0x64FC70, "f32", 0.0),  # cruise_missile.unlock_seconds
-    _p(0x64FC74, "f32", 0.5),  # cruise_missile.flight_seconds
-    _p(0x64FCA4, "f32", 0.0),  # ac130.unlock_seconds
-    _p(0x64FCA8, "f32", 0.5),  # ac130.arrival_seconds
-    _p(0x64FD0C, "f32", 0.0),  # nuke.unlock_seconds
-    _p(0x64FD10, "f32", 1.0),  # nuke.delay_seconds
-    _p(0x64FD30, "f32", 0.5),  # nuke.fall_seconds
+    _p(0x6C81F0, "f32", 0.0),  # missile_unlock_seconds (-0xC8)
+    _p(0x6C81F4, "f32", 0.5),  # missile_flight_seconds (-0xC4)
+    _p(0x6C8224, "f32", 0.0),  # ac130_unlock_seconds (-0x94)
+    _p(0x6C8228, "f32", 0.5),  # ac130_arrival_seconds (-0x90)
+    _p(0x6C828C, "f32", 0.0),  # nuke_unlock_seconds (-0x2C)
+    _p(0x6C8290, "f32", 1.0),  # nuke_delay_seconds (-0x28)
+    _p(0x6C82B0, "f32", 0.5),  # nuke_fall_seconds (-0x8)
 )
 
 
 _LUA_PRELUDE = """{$lua}
 if syntaxcheck then return end
+local function zar_is_valid_config(anchor)
+  if not anchor or anchor <= 0x10000 then return false end
+  local nuke_h = readFloat(anchor - 4)
+  local tank_spd = readFloat(anchor - 280)
+  local tank_hp = readFloat(anchor - 276)
+  if not nuke_h or not tank_spd or not tank_hp then return false end
+  return math.abs(nuke_h - 1500.0) < 1.0
+    and math.abs(tank_spd - 30.0) < 1.0
+    and math.abs(tank_hp - 250.0) < 1.0
+end
 local function zar_find_bases()
   local pid = getOpenedProcessID()
   if pid == 0 then return nil end
   if _G._zar_pid == pid and _G._zar_bases and #_G._zar_bases > 0 then
     return _G._zar_bases
   end
-  local exe_base = 0
-  for _, m in ipairs(enumModules(pid) or {}) do
-    if m.Name and string.lower(m.Name) == "zombies-arent-real.exe" then
-      exe_base = m.Address
-      break
-    end
-  end
-  if exe_base == 0 then return nil end
   local bases = {}
   local seen = {}
   local function add_base(addr)
-    if addr and addr > 0 and not seen[addr] then
+    if addr and not seen[addr] and zar_is_valid_config(addr) then
       seen[addr] = true
       table.insert(bases, addr)
     end
   end
-  add_base(exe_base + 0x64FD38)
-  -- Scan both v0.45.1 badges anchor (-0x4CC to economy.money_base) and economy anchor across heap.
+  -- Scan writable memory using immutable Config fields (never overwritten by cheats):
+  -- 1) money_half_civilians(15000) + shift_start(20000) + shift_end(80000) at anchor + 8
+  -- 2) tank speed(30) + hp(250) + turn(1.8) + accel(40) + seek(400) + range(220) at anchor - 280
   local scans = {
-    {"00 00 20 41 00 00 70 41 00 00 A0 41 00 00 C8 41 00 00 F0 41", -0x4CC},
-    {"00 00 7A 44 00 80 BB 45 98 3A 00 00 00 00 00 00 20 4E 00 00 00 00 00 00 80 38 01 00", 0},
+    {"98 3A 00 00 00 00 00 00 20 4E 00 00 00 00 00 00 80 38 01 00 00 00 00 00", -8},
+    {"00 00 F0 41 00 00 7A 43 66 66 E6 3F 00 00 20 42 00 00 C8 43 00 00 5C 43", 280},
   }
   for _, sc in ipairs(scans) do
     local ms = createMemScan()
@@ -142,6 +147,9 @@ local function zar_find_bases()
     fl.destroy()
     ms.destroy()
   end
+  if #bases == 0 then
+    error("Zombies Aren't Real Config v0.46.6 not found in writable memory; attach to zombies-arent-real.exe")
+  end
   _G._zar_pid = pid
   _G._zar_bases = bases
   _G._zar_saved = _G._zar_saved or {}
@@ -149,14 +157,16 @@ local function zar_find_bases()
 end
 local function zar_apply_group(key, items)
   local bases = zar_find_bases()
-  if not bases then return end
+  if not bases or #bases == 0 then
+    error("Zombies Aren't Real process not attached or Config not found")
+  end
   local saved = {}
   for _, anchor in ipairs(bases) do
     for _, p in ipairs(items) do
       local addr = anchor + p[1]
-      local prev = (p[2] == 1) and (readInteger(addr) or 0) or (readFloat(addr) or 0.0)
+      local prev = (p[2] == 1) and (readQword(addr) or 0) or (readFloat(addr) or 0.0)
       table.insert(saved, {addr = addr, kind = p[2], prev = prev})
-      if p[2] == 1 then writeInteger(addr, p[3]) else writeFloat(addr, p[3]) end
+      if p[2] == 1 then writeQword(addr, p[3]) else writeFloat(addr, p[3]) end
     end
   end
   _G._zar_saved[key] = saved
@@ -165,7 +175,7 @@ local function zar_restore_group(key)
   local saved = _G._zar_saved and _G._zar_saved[key]
   if not saved then return end
   for _, row in ipairs(saved) do
-    if row.kind == 1 then writeInteger(row.addr, row.prev) else writeFloat(row.addr, row.prev) end
+    if row.kind == 1 then writeQword(row.addr, row.prev) else writeFloat(row.addr, row.prev) end
   end
   _G._zar_saved[key] = nil
 end
@@ -178,7 +188,7 @@ def _patches_to_lua(patches: tuple[ZarFieldPatch, ...]) -> str:
     rows = []
     for patch in patches:
         delta = patch.rva - _ANCHOR_RVA
-        kind_code = 1 if patch.kind == "i32" else 0
+        kind_code = 1 if patch.kind == "i64" else 0
         val_txt = str(int(patch.target)) if kind_code == 1 else f"{float(patch.target):.4f}"
         rows.append(f"  {{{delta}, {kind_code}, {val_txt}}}")
     return "{\n" + ",\n".join(rows) + "\n}"
@@ -202,7 +212,7 @@ def _build_entry(
 
 
 def build_zar_ct_spec(boosty_post_url: str = ZAR_BOOSTY_POST_URL) -> CheatTableSpec:
-    """Build the validated CheatTableSpec for Zombies Aren't Real v2.0 with 5 core entries."""
+    """Build the validated CheatTableSpec for Zombies Aren't Real v2.2 with 5 core entries."""
     entries = (
         _build_entry("money", "Бюджет этапа 50 000$ [Ctrl+Num1]", (17, 97), _MONEY_PATCHES),
         _build_entry("sp", "+50 очков навыков за этап [Ctrl+Num2]", (17, 98), _SP_PATCHES),
@@ -225,7 +235,7 @@ def build_zar_ct_spec(boosty_post_url: str = ZAR_BOOSTY_POST_URL) -> CheatTableS
 
 
 def build_zar_ct_outputs(dist_dir: Path, public_repo_dir: Path | None = None) -> dict[str, Any]:
-    """Generate and validate Zombies Aren't Real v2.0 .CT table and ZIP archive."""
+    """Generate and validate Zombies Aren't Real v2.2 .CT table and ZIP archive."""
     spec = build_zar_ct_spec()
     ct_path = dist_dir / ZAR_CT_FILENAME
     zip_path = dist_dir / ZAR_CT_ZIP_FILENAME
