@@ -4,7 +4,7 @@
 
 ## Скачать
 
-**[Видео-демо, скриншоты и файлы на витрине](https://neoru-droid.github.io/games/zombies-arent-real/)**
+**[Видео-демо, скриншоты и файлы на витрине](https://neoru-droid.com/games/zombies-arent-real/)**
 
 Зеркало: [GitHub Releases](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/latest) · Обновления и поддержка: [Boosty](https://boosty.to/cd_tixo/posts/0ec0506b-063f-4be2-a788-40ebe320add7) · [Telegram @neoru_droid](https://t.me/neoru_droid)
 
@@ -60,4 +60,4 @@
 - **[v2.0](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/tag/v2.0.0)** - патч `0.45.1` (`26920962`): «Штабной терминал Обороны» в стиле HUD игры, расширение с 10 до 20 функций, 4 пресета, 8 перков в профиль, снимки сохранений, выбор клавиши вызова, масштаб `85% / 100% / 120%`, Мини-HUD и обновлённая таблица `.CT`.
 - **[v1.0](https://github.com/neoru-droid/zombies-arent-real-trainer-ru/releases/tag/v1.0.0)** - первый выпуск мод-меню (10 функций) и таблицы `.CT`.
 
-[Страница игры и видео-демо](https://neoru-droid.github.io/games/zombies-arent-real/) · [Русификатор текста (GitHub)](https://github.com/neoru-droid/zombies-arent-real-ru) · [Boosty автора](https://boosty.to/cd_tixo) · [Telegram @neoru_droid](https://t.me/neoru_droid)
+[Страница игры и видео-демо](https://neoru-droid.com/games/zombies-arent-real/) · [Русификатор текста (GitHub)](https://github.com/neoru-droid/zombies-arent-real-ru) · [Boosty автора](https://boosty.to/cd_tixo) · [Telegram @neoru_droid](https://t.me/neoru_droid)
