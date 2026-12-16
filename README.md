@@ -1,5 +1,11 @@
 # Zombies Aren't Real - Мод-меню «Штабной терминал Обороны» v2.2
 
+<!-- neoru:ea-update:start -->
+> **Update v3.0** is in Early Access until Dec 30, 2026: [details and live demo](https://neoru-droid.com/en/games/zombies-arent-real/) (stable v2.3 below remains free).
+>
+> **Обновление v3.0** в раннем доступе до 30.12.2026: [подробности и видео-демо на сайте](https://neoru-droid.com/games/zombies-arent-real/) (стабильная v2.3 ниже доступна бесплатно).
+<!-- neoru:ea-update:end -->
+
 20 параметров боя, арсенала и кампании в живом окне поверх игры (`v2.2`, патч `0.46.6`, сборка Steam `27320262`, Windows и Steam Deck) + таблица Cheat Engine (`.CT`). Движок игры подхватывает изменения `balance.ini` прямо на лету за `0.5` сек.
 
 ## Скачать
